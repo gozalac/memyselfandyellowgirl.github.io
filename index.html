@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ben, Kendim & Sarıkız</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map { height: 300px; width: 100%; border-radius: 0.75rem; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-850 font-sans antialiased">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            <div class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-6">
+                <div class="text-center lg:text-left">
+                    <div class="w-24 h-24 bg-gray-200 rounded-full mx-auto lg:mx-0 mb-4 overflow-hidden">
+                        <img src="https://via.placeholder.com/150" alt="Profil Fotoğrafı" class="w-full h-full object-cover">
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-900">Ben, Kendim & Sarıkız</h1>
+                    <p class="text-sm text-amber-600 font-medium tracking-wide uppercase mt-1">Me, Myself & Yellow Girl</p>
+                </div>
+                <div>
+                    <h2 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Hakkımda</h2>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Hayalleri heybesine atıp dünyayı keşfetmek için yola çıkan bir gezgin. Sadece sınırları değil, kendi limitlerimi de aşmak için anlık kararlarla, kalbimin götürdüğü yere gidiyorum. Bu yolculuk sadece mekanları değil, insanı keşfetme hikayesi.
+                    </p>
+                </div>
+                <hr class="border-gray-100">
+                <div>
+                    <div class="flex items-center space-x-2 mb-3">
+                        <span class="flex h-3 w-3 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                        </span>
+                        <h2 class="text-sm font-bold text-gray-850">Anlık Konum Takibi</h2>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-3">Şu anda tam olarak buradayım. Haritayı kaydırarak rotamı inceleyebilirsiniz.</p>
+                    <div id="map" class="shadow-inner border border-gray-200"></div>
+                </div>
+            </div>
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-gradient-to-r from-amber-500 to-orange-600 p-6 rounded-2xl text-white shadow-md">
+                    <h2 class="text-xl font-bold">Yolculuğuma Ortak Ol / Support My Journey</h2>
+                    <p class="text-sm opacity-90 mt-1">Dünyayı adımlarken bana bir çay ısmarlayabilir, yemeğime katkıda bulunabilir ya da ekipmanlarımı güçlendirmeme destek olabilirsin.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between hover:border-amber-500 transition-colors duration-300">
+                        <div>
+                            <div class="text-2xl mb-2">☕</div>
+                            <h3 class="text-lg font-bold text-gray-900">Tea Money</h3>
+                            <p class="text-xs text-gray-500 mt-1 min-h-[40px]">Yol üstünde bir mola, sıcak bir sohbet ogrenci destegi.</p>
+                        </div>
+                        <div class="mt-6">
+                            <div class="text-xl font-extrabold text-gray-900">$5 <span class="text-xs text-gray-400 font-normal">/ bir kez</span></div>
+                            <button class="w-full mt-4 bg-amber-500 hover:bg-amber-600 text-white font-medium text-sm py-2 px-4 rounded-lg transition-colors">Çay Ismarla</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between hover:border-orange-500 transition-colors duration-300">
+                        <div>
+                            <div class="text-2xl mb-2">🍲</div>
+                            <h3 class="text-lg font-bold text-gray-900">Food</h3>
+                            <p class="text-xs text-gray-500 mt-1 min-h-[40px]">Gittiğim ülkelerin yerel lezzetlerini tadarak yola devam edebilmem için bir öğünlük yemek desteği.</p>
+                        </div>
+                        <div class="mt-6">
+                            <div class="text-xl font-extrabold text-gray-900">$15 <span class="text-xs text-gray-400 font-normal">/ bir kez</span></div>
+                            <button class="w-full mt-4 bg-orange-500 hover:bg-orange-600 text-white font-medium text-sm py-2 px-4 rounded-lg transition-colors">Yemek Ismarla</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between hover:border-gray-900 transition-colors duration-300">
+                        <div>
+                            <div class="text-2xl mb-2">🎒</div>
+                            <h3 class="text-lg font-bold text-gray-900">Equipments</h3>
+                            <p class="text-xs text-gray-500 mt-1 min-h-[40px]">Yıpranan kamp malzemelerimi yenilemem, lastik, çadır veya teknik donanım ihtiyaçlarımı karşılamam için büyük destek.</p>
+                        </div>
+                        <div class="mt-6">
+                            <div class="text-xl font-extrabold text-gray-900">$50 <span class="text-xs text-gray-400 font-normal">/ bir kez</span></div>
+                            <button class="w-full mt-4 bg-gray-900 hover:bg-black text-white font-medium text-sm py-2 px-4 rounded-lg transition-colors">Ekipmana Katkıda Bulun</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const map = L.map('map').setView([34.6937, 135.5023], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+        const marker = L.marker([34.6937, 135.5023]).addTo(map);
+        marker.bindPopup("<b>Şu An Buradayım!</b><br>Macera tüm hızıyla sürüyor.").openPopup();
+    </script>
+</body>
+</html>
